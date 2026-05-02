@@ -1,0 +1,65 @@
+#tarjeta {
+    background-color: #1e293b; /* Un color oscuro */
+    width: 400px;              /* Un ancho fijo para que no ocupe toda la pantalla */
+    padding: 20px;             /* Espacio interno para que el texto no pegue a los bordes */
+    border-radius: 20px;       /* Esquinas redondeadas */
+    color: white;              /* Color de letra */
+    display: flex;
+    flex-direction: column; /* ¡IMPORTANTE! Alinea los hijos en columna (uno abajo de otro) */
+    align-items: center;    /* Centra los elementos al medio de la columna */
+    text-align: center;     /* Centra el texto */
+    max-width: 90%; /* Si la pantalla es muy chica, la tarjeta se encoge un poco */
+    box-sizing: border-box; /* Esto evita que el padding "infle" el tamaño de la tarjeta */
+}
+
+body {
+    display: flex;          /* Activamos el modo flexible */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center;    /* Centra verticalmente */
+    height: 100vh;          /* Le dice al body que use el 100% de la altura de la pantalla */
+    margin: 0;
+    background-color: #0f172a;
+}
+
+img {
+    width: 120px;       /* Le damos un ancho fijo */
+    height: 120px;      /* El mismo alto para que sea un cuadrado perfecto */
+    border-radius: 50%; /* ¡Este es el truco para que sea un círculo! */
+    object-fit: cover;  /* Evita que la foto se estire feo si no es cuadrada */
+    border: 5px solid #38bdf8; /* Un borde azul brillante para que resalte */
+    margin-bottom: 15px; /* Espacio para que el nombre no le pegue a la foto */
+}
+
+/* El nombre (Título principal) */
+h1 {
+    font-size: 1.8rem;    /* Un tamaño llamativo pero que quepa bien */
+    margin-top: 10px;     /* Separación de la foto */
+    margin-bottom: 5px;   /* Pegadito a la descripción */
+    color: #f8fafc;       /* Un blanco casi puro */
+}
+
+/* La descripción (Subtítulo/Bio) */
+h3 {
+    font-size: 1rem;      /* Más pequeño que el nombre */
+    font-weight: normal;  /* Letra más delgada para que no se vea pesada */
+    color: #94a3b8;       /* Color grisáceo para que sea secundario */
+    line-height: 1.6;     /* ¡Clave! Da aire entre las líneas del párrafo */
+    margin-bottom: 20px;  /* Espacio antes del botón */
+    padding: 0 10px;      /* Un poco de margen a los lados del texto */
+}
+
+a {
+    background-color: #38bdf8; /* El mismo azul del borde de la foto */
+    color: #0f172a;           /* Texto oscuro para que resalte mucho */
+    text-decoration: none;    /* Quitamos la raya de link */
+    padding: 12px 30px;       /* Lo hacemos gordito y ancho */
+    border-radius: 50px;      /* Forma de "píldora" */
+    font-weight: bold;
+    transition: 0.3s;         /* Para que el efecto hover sea suave */
+}
+
+a:hover {
+    background-color: white;   /* Cambia a blanco al tocarlo */
+    transform: translateY(-5px); /* ¡El truco de ir hacia arriba! */
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3); /* Un brillo azulado */
+}
