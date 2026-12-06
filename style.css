@@ -1,65 +1,218 @@
-#tarjeta {
-    background-color: #1e293b; /* Un color oscuro */
-    width: 400px;              /* Un ancho fijo para que no ocupe toda la pantalla */
-    padding: 20px;             /* Espacio interno para que el texto no pegue a los bordes */
-    border-radius: 20px;       /* Esquinas redondeadas */
-    color: white;              /* Color de letra */
-    display: flex;
-    flex-direction: column; /* ¡IMPORTANTE! Alinea los hijos en columna (uno abajo de otro) */
-    align-items: center;    /* Centra los elementos al medio de la columna */
-    text-align: center;     /* Centra el texto */
-    max-width: 90%; /* Si la pantalla es muy chica, la tarjeta se encoge un poco */
-    box-sizing: border-box; /* Esto evita que el padding "infle" el tamaño de la tarjeta */
+:root {
+    color-scheme: dark;
+    font-family: Inter, Arial, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    --page: #0b1220;
+    --surface: #15243a;
+    --text: #f3f7fc;
+    --muted: #c4d2e2;
+    --accent: #7ee8d4;
+    --line: rgba(184, 204, 230, 0.2);
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
-    display: flex;          /* Activamos el modo flexible */
-    justify-content: center; /* Centra horizontalmente */
-    align-items: center;    /* Centra verticalmente */
-    height: 100vh;          /* Le dice al body que use el 100% de la altura de la pantalla */
+    min-height: 100vh;
+    min-height: 100svh;
     margin: 0;
-    background-color: #0f172a;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(77, 123, 176, 0.22), transparent 35%),
+        linear-gradient(135deg, #0b1220, #101d31);
 }
 
-img {
-    width: 120px;       /* Le damos un ancho fijo */
-    height: 120px;      /* El mismo alto para que sea un cuadrado perfecto */
-    border-radius: 50%; /* ¡Este es el truco para que sea un círculo! */
-    object-fit: cover;  /* Evita que la foto se estire feo si no es cuadrada */
-    border: 5px solid #38bdf8; /* Un borde azul brillante para que resalte */
-    margin-bottom: 15px; /* Espacio para que el nombre no le pegue a la foto */
+.page-shell {
+    width: min(100%, 820px);
 }
 
-/* El nombre (Título principal) */
+.profile-card {
+    position: relative;
+    overflow: hidden;
+    width: min(100%, 720px);
+    margin-inline: auto;
+    padding: clamp(2rem, 6vw, 4rem);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(26, 41, 63, 0.98), rgba(15, 27, 45, 0.98));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+}
+
+.profile-card::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, #7ee8d4, #66a9ff);
+    content: "";
+}
+
+.monogram {
+    display: grid;
+    width: 78px;
+    height: 78px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 24px;
+    color: #0d2635;
+    background: linear-gradient(145deg, #a6f3e5, #61d5c8);
+    box-shadow: 0 12px 28px rgba(55, 205, 191, 0.18);
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.eyebrow {
+    margin: 32px 0 10px;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
 h1 {
-    font-size: 1.8rem;    /* Un tamaño llamativo pero que quepa bien */
-    margin-top: 10px;     /* Separación de la foto */
-    margin-bottom: 5px;   /* Pegadito a la descripción */
-    color: #f8fafc;       /* Un blanco casi puro */
+    max-width: 15ch;
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+    text-wrap: balance;
 }
 
-/* La descripción (Subtítulo/Bio) */
-h3 {
-    font-size: 1rem;      /* Más pequeño que el nombre */
-    font-weight: normal;  /* Letra más delgada para que no se vea pesada */
-    color: #94a3b8;       /* Color grisáceo para que sea secundario */
-    line-height: 1.6;     /* ¡Clave! Da aire entre las líneas del párrafo */
-    margin-bottom: 20px;  /* Espacio antes del botón */
-    padding: 0 10px;      /* Un poco de margen a los lados del texto */
+.role {
+    margin: 1.25rem 0 0.8rem;
+    color: #b9cbe0;
+    font-size: 1.08rem;
 }
 
-a {
-    background-color: #38bdf8; /* El mismo azul del borde de la foto */
-    color: #0f172a;           /* Texto oscuro para que resalte mucho */
-    text-decoration: none;    /* Quitamos la raya de link */
-    padding: 12px 30px;       /* Lo hacemos gordito y ancho */
-    border-radius: 50px;      /* Forma de "píldora" */
-    font-weight: bold;
-    transition: 0.3s;         /* Para que el efecto hover sea suave */
+.role span {
+    color: var(--accent);
 }
 
-a:hover {
-    background-color: white;   /* Cambia a blanco al tocarlo */
-    transform: translateY(-5px); /* ¡El truco de ir hacia arriba! */
-    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3); /* Un brillo azulado */
+.intro {
+    max-width: 58ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.75;
+}
+
+.focus-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.7rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.focus-list li {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: #dce7f4;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 0.875rem;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+}
+
+.button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0 1.1rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.button-primary {
+    color: #102633;
+    background: var(--accent);
+    box-shadow: 0 10px 24px rgba(72, 207, 191, 0.18);
+}
+
+.button-primary:hover {
+    background: #a6f3e5;
+}
+
+.button-secondary {
+    border-color: var(--line);
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.button-secondary:hover {
+    border-color: var(--accent);
+    background: rgba(126, 232, 212, 0.08);
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 14px;
+    }
+
+    .profile-card {
+        padding: 1.7rem 1.3rem;
+        border-radius: 22px;
+    }
+
+    .monogram {
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+    }
+
+    .eyebrow {
+        margin-top: 24px;
+    }
+
+    h1 {
+        letter-spacing: -0.04em;
+    }
+
+    .links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
 }
