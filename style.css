@@ -35,7 +35,7 @@ body {
 .profile-card {
     position: relative;
     overflow: hidden;
-    width: min(100%, 720px);
+    width: min(100%, 780px);
     margin-inline: auto;
     padding: clamp(2rem, 6vw, 4rem);
     border: 1px solid var(--line);
@@ -80,7 +80,7 @@ h1 {
     max-width: 24ch;
     margin: 0;
     color: var(--text);
-    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    font-size: clamp(2.1rem, 6vw, 3.2rem);
     letter-spacing: -0.055em;
     line-height: 1.05;
     text-wrap: balance;
